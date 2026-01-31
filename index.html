@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriManage - Agriculture Management Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="bi bi-flower1"></i>
+                <span class="logo-text">AgriManage</span>
+            </div>
+            <button class="btn-close-sidebar d-lg-none" id="closeSidebar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="user-profile">
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=John+Farmer&background=2d5016&color=fff&size=80" alt="User Avatar">
+                <span class="status-indicator"></span>
+            </div>
+            <div class="user-info">
+                <h6 class="user-name">John Farmer</h6>
+                <span class="user-role">Farm Manager</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="#" class="nav-link" data-page="dashboard">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="crops">
+                        <i class="bi bi-flower2"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="farmers">
+                        <i class="bi bi-people"></i>
+                        <span>Farmers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="reports">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="weather-widget">
+                <i class="bi bi-sun"></i>
+                <div class="weather-info">
+                    <span class="weather-temp">28°C</span>
+                    <span class="weather-desc">Sunny</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <button class="btn-toggle-sidebar" id="toggleSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="navbar-right">
+                <button class="btn-icon" id="notificationBtn">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge-notify">3</span>
+                </button>
+                <button class="btn-icon" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Page Content Container -->
+        <div class="content-container" id="contentContainer">
+            <!-- Dashboard View (Default) -->
+            <div class="page-view active" id="dashboardView">
+                <!-- Statistics Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="stat-card stat-card-crops">
+                            <div class="stat-icon">
+                                <i class="bi bi-flower2"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value" data-target="248">0</h3>
+                                <p class="stat-label">Total Crops</p>
+                                <span class="stat-change positive">
+                                    <i class="bi bi-arrow-up"></i> 12% vs last month
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="stat-card stat-card-farms">
+                            <div class="stat-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value" data-target="45">0</h3>
+                                <p class="stat-label">Active Farms</p>
+                                <span class="stat-change positive">
+                                    <i class="bi bi-arrow-up"></i> 8% vs last month
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="stat-card stat-card-farmers">
+                            <div class="stat-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value" data-target="156">0</h3>
+                                <p class="stat-label">Registered Farmers</p>
+                                <span class="stat-change positive">
+                                    <i class="bi bi-arrow-up"></i> 15% vs last month
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="stat-card stat-card-yield">
+                            <div class="stat-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value" data-target="892">0</h3>
+                                <p class="stat-label">Total Yield (tons)</p>
+                                <span class="stat-change negative">
+                                    <i class="bi bi-arrow-down"></i> 3% vs last month
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row g-4 mb-4">
+                    <!-- Bar Chart -->
+                    <div class="col-lg-8">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title">Monthly Yield Production</h5>
+                                <select class="form-select form-select-sm" style="width: auto;">
+                                    <option>2024</option>
+                                    <option>2023</option>
+                                </select>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie Chart -->
+                    <div class="col-lg-4">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title">Crop Distribution</h5>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line Chart -->
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title">Farmer Registration Trend</h5>
+                                <div class="chart-legend" id="lineLegend"></div>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crops View -->
+            <div class="page-view" id="cropsView">
+                <div class="crops-header mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" class="form-control" id="searchCrops" placeholder="Search crops...">
+                        </div>
+                        <button class="btn btn-primary" id="addCropBtn">
+                            <i class="bi bi-plus-lg"></i> Add New Crop
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Crops Table -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="table" id="cropsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Crop Name</th>
+                                    <th>Type</th>
+                                    <th>Area (hectares)</th>
+                                    <th>Status</th>
+                                    <th>Harvest Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cropsTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farmers View -->
+            <div class="page-view" id="farmersView">
+                <div class="text-center py-5">
+                    <i class="bi bi-people display-1 text-muted"></i>
+                    <h3 class="mt-3">Farmers Management</h3>
+                    <p class="text-muted">Coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div class="page-view" id="reportsView">
+                <div class="text-center py-5">
+                    <i class="bi bi-file-earmark-bar-graph display-1 text-muted"></i>
+                    <h3 class="mt-3">Reports & Analytics</h3>
+                    <p class="text-muted">Coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="page-view" id="settingsView">
+                <div class="text-center py-5">
+                    <i class="bi bi-gear display-1 text-muted"></i>
+                    <h3 class="mt-3">Settings</h3>
+                    <p class="text-muted">Coming soon...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Crop Modal -->
+    <div class="modal fade" id="cropModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cropModalTitle">Add New Crop</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="cropForm">
+                        <input type="hidden" id="cropId">
+                        <div class="mb-3">
+                            <label for="cropName" class="form-label">Crop Name *</label>
+                            <input type="text" class="form-control" id="cropName" required>
+                            <div class="invalid-feedback">Please enter crop name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cropType" class="form-label">Type *</label>
+                            <select class="form-select" id="cropType" required>
+                                <option value="">Select type</option>
+                                <option value="Cereal">Cereal</option>
+                                <option value="Vegetable">Vegetable</option>
+                                <option value="Fruit">Fruit</option>
+                                <option value="Legume">Legume</option>
+                            </select>
+                            <div class="invalid-feedback">Please select crop type.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cropArea" class="form-label">Area (hectares) *</label>
+                            <input type="number" class="form-control" id="cropArea" min="0" step="0.01" required>
+                            <div class="invalid-feedback">Please enter valid area.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cropStatus" class="form-label">Status *</label>
+                            <select class="form-select" id="cropStatus" required>
+                                <option value="">Select status</option>
+                                <option value="Growing">Growing</option>
+                                <option value="Harvesting">Harvesting</option>
+                                <option value="Harvested">Harvested</option>
+                            </select>
+                            <div class="invalid-feedback">Please select status.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="harvestDate" class="form-label">Harvest Date *</label>
+                            <input type="date" class="form-control" id="harvestDate" required>
+                            <div class="invalid-feedback">Please select harvest date.</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveCropBtn">Save Crop</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this crop?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript Modules -->
+    <script type="module" src="script.js"></script>
+    
+</body>
+</html>
